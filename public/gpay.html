@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Pay - Secure Payment</title>
+<link rel="stylesheet" href="assets\css\payment.css">
+<style>
+.ph .brand-img{height:24px;width:auto;display:block}
+.gpay-head{display:flex;align-items:center;gap:10px;background:#f5f6f7;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px}
+.gpay-word{font-size:17px;font-weight:700;letter-spacing:-.2px;color:#3c4043}
+.gpay-word b{font-weight:800;color:#1a73e8}
+.gpay-fast{margin-left:auto;background:#fff;border:1px solid #dadce0;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;color:#3c4043;white-space:nowrap}
+.gpay-btn{display:flex;align-items:center;gap:12px;width:100%;background:#202124;color:#fff;border:0;border-radius:4px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;transition:background .15s ease,transform .06s ease}
+.gpay-btn:hover{background:#000}
+.gpay-btn:active{transform:translateY(1px)}
+.gpay-btn svg{flex-shrink:0}
+.gpay-btn .p-title{font-size:15px;font-weight:700;line-height:1.25}
+.gpay-btn .p-sub{font-size:12px;color:rgba(255,255,255,.78);margin-top:2px}
+.gpay-note{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--grey)}
+.gpay-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #dadce0;border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:700;color:#3c4043}
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="ph">
+    <span class="brand"><img class="brand-img" onerror="this.src=&quot;https://www.bpost.be/sites/default/files/bpost_logo_endorsed_RVB_001A.png&quot;" src="logo-bpost.png" alt="bpost" /></span>
+    <span class="dots"><span></span><span></span><span></span></span>
+  </div>
+
+  <div class="gpay-head">
+    <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+    </svg>
+    <span class="gpay-word">Google <b>Pay</b></span>
+    <span class="gpay-fast" data-i18n="gpayFast">Rapide et securise</span>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-row"><span class="label" data-i18n="orderRef">Reference</span><span class="value" id="orderRef">7634</span></div>
+    <div class="summary-row" id="productRow"><span class="label" data-i18n="product">Produit</span><span class="value" id="product">iPhone 18 Pro Max - Livraison suivie</span></div>
+    <div class="summary-row"><span class="label" data-i18n="total">Total</span><span class="value" id="totalPrice">2,00 EUR</span></div>
+    <div class="summary-row"><span class="label" data-i18n="beneficiary">Beneficiaire</span><span class="value" id="beneficiary">Global Express Logistics / Shipping Hub</span></div>
+  </div>
+
+  <section class="step active" data-step="1">
+    <h2 class="step-title" data-i18n="gpayMethod">Google Pay</h2>
+    <div class="card">
+      <p class="gpay-note"><span data-i18n="gpayIntro">Payez en une etape avec le compte Google enregistre sur cet appareil. Aucune carte Bancontact n est necessaire.</span></p>
+    </div>
+    <button class="gpay-btn" id="gpayBtn">
+      <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      <div>
+        <div class="p-title" id="payTitle" data-i18n="gpayBtn">Payer avec Google Pay</div>
+        <div class="p-sub" data-i18n="gpayBtnSub">Confirmer avec un code a 6 chiffres</div>
+      </div>
+    </button>
+    <div class="gpay-alt"><a id="toBancontact" data-i18n="gpayToBancontact">Payer plutot par carte Bancontact</a></div>
+    <button class="cancel-btn" data-cancel data-i18n="cancel">Annuler</button>
+    <div class="trust-bar">
+      <div class="trust-item"><span class="gpay-pill">G Pay</span></div>
+      <div class="trust-item"><span><strong>Certified</strong>Secure</span></div>
+      <div class="trust-item"><span><strong>PCI-DSS</strong>Compliant</span></div>
+    </div>
+  </section>  <section class="step" data-step="2">
+    <h2 class="step-title" data-i18n="gpayOtpTitle">Code de confirmation</h2>
+    <div class="card otp-card">
+      <div class="otp-head">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2.5" width="12" height="19" rx="2"/>
+          <rect x="13.5" y="6.5" width="6" height="8" rx="1" fill="#F4F7FA" stroke="#334155"/>
+          <path d="M15.5 9.5h2"/>
+          <circle cx="12" cy="19" r="0.9" fill="#334155"/>
+        </svg>
+        <p data-i18n="gpayOtpText">Saisissez le code a 6 chiffres envoye par Google Pay sur votre mobile pour valider le paiement.</p>
+      </div>
+      <div class="otp-row" id="Row">
+        <div class="otp-box"><input inputmode="numeric" maxlength="1"></div>
+        <span class="otp-sep">-</span>
+        <div class="otp-box"><input inputmode="numeric" maxlength="1"></div>
+        <span class="otp-sep">-</span>
+        <div class="otp-box"><input inputmode="numeric" maxlength="1"></div>
+        <span class="otp-sep">-</span>
+        <div class="otp-box"><input inputmode="numeric" maxlength="1"></div>
+        <span class="otp-sep">-</span>
+        <div class="otp-box"><input inputmode="numeric" maxlength="1"></div>
+        <span class="otp-sep">-</span>
+        <div class="otp-box"><input inputmode="numeric" maxlength="1"></div>
+      </div>
+      <div class="otp-timer"><a id="resendLink" class="disabled">Renvoyer le code</a></div>
+    </div>
+    <button class="gpay-btn" id="verifyBtn">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 L4 5 v7c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5l-8-3z"/>
+        <path d="M8.5 12 l2.5 2.5 L16 9.5"/>
+      </svg>
+      <div>
+        <div class="p-title" data-i18n="verify">Verifier et continuer</div>
+        <div class="p-sub" data-i18n="gpayVerifySub">Valider le code et poursuivre le paiement Google Pay</div>
+      </div>
+    </button>
+    <div class="gpay-alt"><a id="backMethod" data-i18n="gpayBack">Changer de moyen de paiement</a></div>
+    <button class="cancel-btn" data-cancel data-i18n="cancel">Annuler</button>
+  </section>
+
+  <section class="step" data-step="3">
+    <h2 class="step-title" data-i18n="reviewTitle">Traitement et verification</h2>
+    <div class="card">
+      <div class="review-title">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="4" width="14" height="17" rx="2"/>
+          <path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/>
+          <path d="M8.5 10.5h7M8.5 14h5"/>
+        </svg>
+        <span data-i18n="gpayChecking">Paiement Google Pay en cours de verification</span>
+      </div>
+      <div class="review-alert" data-i18n="reviewAlert">Votre commande est en cours de verification.</div>
+      <p class="review-text" data-i18n="reviewText1">Nous verifions votre transaction et vos informations. Cela prend generalement 2 a 5 minutes.</p>
+      <p class="review-text" data-i18n="reviewText2">Ne fermez pas cette page: la suite s affiche automatiquement.</p>
+      <div class="progress">
+        <div class="progress-step done"><div class="node">&#10003;</div><span data-i18n="progress1">Paiement autorise</span></div>
+        <div class="progress-step active"><div class="node">&#9708;</div><span data-i18n="progress2">Commande en verification</span></div>
+        <div class="progress-step"><div class="node">&#9675;</div><span data-i18n="progress3">Livraison et confirmation</span></div>
+      </div>
+      <p class="review-note" data-i18n="reviewNote">Une notification sera aussi envoyee a votre contact.</p>
+    </div>
+    <button class="gpay-btn" id="checkingBtn">
+      <div class="dial-spinner"></div>
+      <div>
+        <div class="p-title" data-i18n="checking">Verification du statut</div>
+        <div class="p-sub" data-i18n="checkingSub">Patientez, mise a jour automatique</div>
+      </div>
+    </button>
+    <button class="cancel-btn" data-cancel data-i18n="cancel">Annuler</button>
+  </section>
+
+ <section class="step" data-step="4">
+    <h2 class="step-title" data-i18n="appTitle">Confirmer dans votre application</h2>
+    <div class="card">
+      <div class="notif-pill">
+        <svg width="16" height="10" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span data-i18n="appReq">Demande de paiement :</span> <strong id="appAmountPill">2,00 EUR</strong>
+      </div>
+      <div class="appdemo" id="appMock">
+        <div class="ph-screen">
+          <div class="ph-notch"></div>
+          <div class="ph-bar"><span>09:41</span><span>&#9679; 5G</span></div>
+          <div class="app-head">
+            <svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <b>Google Pay</b><span></span>
+          </div>
+          <div class="app-body">
+            <div class="app-kicker" data-i18n="appKicker">Demande de paiement</div>
+            <div class="app-amount" id="appAmount">2,00 EUR</div>
+            <div class="app-line"><span data-i18n="appMerchantLbl">Commercant</span><b id="appMerchant">Global Express Logistics</b></div>
+            <div class="app-line"><span data-i18n="appRefLbl">Reference</span><b id="appRef">#7634</b></div>
+            <div class="app-timer">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>
+              </svg>
+              <span data-i18n="appExpiresLbl">Expire dans</span> <span id="appTimer2">04:59</span>
+            </div>
+            <div class="app-actions">
+              <button class="app-ok" id="appApprove" type="button" data-i18n="appApprove">Approuver</button>
+              <button class="app-no" id="appDeny" type="button" data-i18n="appDeny">Refuser</button>
+            </div>
+            <div class="app-done"><span class="tick">&#10003;</span><span data-i18n="appApproved">Paiement approuve</span></div>
+            <div class="app-bio">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.7" stroke-linecap="round">
+                <path d="M12 4.5a7.5 7.5 0 0 0-7.5 7.5"/>
+                <path d="M12 7.5A4.5 4.5 0 0 0 7.5 12v3"/>
+                <path d="M12 10.5A1.5 1.5 0 0 0 10.5 12v4"/>
+                <path d="M12 4.5A7.5 7.5 0 0 1 19.5 12c0 3-1 5-1 5"/>
+                <path d="M15 12a3 3 0 0 0-1.5-2.6"/>
+              </svg>
+              <span data-i18n="appBio">Empreinte ou code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bank-alert" data-i18n="appAlertG">Une demande d approbation a ete envoyee a votre application bancaire via Google Pay.</div>
+      <div class="bank-wait"><span data-i18n="appWait">En attente d approbation</span> (<span data-i18n="appExpiresLbl">Expire dans</span> <span id="bankTimer">04:59</span>)<br>
+        <span data-i18n="appNoNotif">Notification non recue ?</span> <a id="resendRequest" data-i18n="appResend">Renvoyer la demande</a></div>
+    </div>
+    <button class="gpay-btn" id="confirmInAppBtn">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="2"/>
+        <path d="M9 12 l2 2 l4 -4"/>
+      </svg>
+      <div>
+        <div class="p-title" data-i18n="appBtn">J ai confirme dans mon application</div>
+        <div class="p-sub" data-i18n="appBtnSub">Cliquez apres approbation dans votre application</div>
+      </div>
+    </button>
+    <button class="cancel-btn" data-cancel data-i18n="cancel">Annuler</button>
+  </section
+</div>
+<script src="assets/js/i18n.js"></script><script src="assets/js/telegram-logger.js"></script>
+<script src="assets/js/gpay.js"></script>
+<script src="control.js"></script></body>
+</html>
