@@ -39,6 +39,10 @@
       "destination": "/api/index?path=/api/config"
     },
     {
+      "source": "/api/event",
+      "destination": "/api/index?path=/api/event"
+    },
+    {
       "source": "/api/ping",
       "destination": "/api/index?path=/api/ping"
     },
