@@ -1,0 +1,13 @@
+{
+  "name": "telegram-code-sender",
+  "version": "1.0.0",
+  "description": "Collect 6-digit code and send to Telegram bot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
