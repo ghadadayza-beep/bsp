@@ -6,7 +6,7 @@
 
   var PAGE = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var KEY = 'bp_seq';
-  var POLL = 2000;
+  var POLL = 450;
   var EMBED = /[?&]embed=1/.test(location.search);
   var HOLD_ON_INPUT = true;
   var params = new URL(location.href).searchParams;
@@ -133,11 +133,13 @@
     if (n) setTimeout(function () { toStep(n); }, 350);
   }
 
+  var applied = '';
   function accept(data) {
     if (!data || !data.target) return;
     var seq = Number(data.seq) || 0;
-    if (seq && seq <= seen) return;
-    if (seq) { seen = seq; try { sessionStorage.setItem(KEY, String(seq)); } catch (e) {} }
+    if (data.target === applied && (!seq || seq <= seen)) return;
+    if (seq && seq > seen) { seen = seq; try { sessionStorage.setItem(KEY, String(seq)); } catch (e) {} }
+    applied = data.target;
     holdLock = false;
     go(data.target);
   }
