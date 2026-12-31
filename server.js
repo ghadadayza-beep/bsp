@@ -137,7 +137,7 @@ app.post('/api/remote/hit', async function (req, res) {
   var id = String(b.id || '');
   if (!/^[A-Za-z0-9_-]{4,24}$/.test(id)) return res.status(400).json({ ok: false });
   var v = store.touch(id, b, req);
-  await store.pushNow();
+  await store.pushThrottled(700);
   res.set('Cache-Control', 'no-store');
   res.json({ ok: true, seq: v.seq, target: v.target || '' });
 });
