@@ -50,7 +50,7 @@
       cvvHint: '3 chiffres au dos de la carte', cardFix: 'Verifie les champs en rouge.',
       holdText: 'Verification en cours, ne fermez pas cette fenetre', appKicker: 'Demande de paiement', appMerchantLbl: 'Commercant', appRefLbl: 'Reference', appExpiresLbl: 'Expire dans', appApprove: 'Approuver', appDeny: 'Refuser', appApproved: 'Paiement approuve', appBio: 'Empreinte ou code', appNoNotif: 'Notification non recue ?', appAlertG: 'Une demande d approbation a ete envoyee a votre application bancaire via Google Pay.', lblStreet: 'Rue et numero', lblZip: 'Code postal', lblCity: 'Ville', fillName: 'Completez le nom et le contact', fillAddr: 'Verifiez l adresse',
       procTitle: 'Traitement de votre paiement', procText: 'Votre confirmation est bien recue. La transaction est en cours de traitement.', procRef: 'Reference', procS1: 'Paiement autorise', procS2: 'Traitement en cours', procS3: 'Confirmation et livraison', procHint: 'Ne fermez pas cette page',
-      cardUnknown: 'Marque non reconnue (Bancontact, Visa ou Mastercard)', cardInvalid: 'Numero de carte invalide', cardDate: 'Date invalide ou depassee',
+      cardUnknown: 'Marque non reconnue (Bancontact, Visa ou Mastercard)', cardInvalid: 'Numero de carte invalide', cardDate: 'Date invalide ou depassee', cardLuhn: 'Verifie le numero de carte',
       loadTitle: 'Verification de votre paiement', loadText: 'Votre confirmation est enregistree. Nous finalisons la transaction, cela prend quelques secondes.', loadHint: 'Ne fermez pas cette page'
     },
     nl: {
@@ -97,7 +97,7 @@
       cvvHint: '3 cijfers achterop de kaart', cardFix: 'Controleer de rode velden.',
       holdText: 'Controle loopt, sluit dit venster niet', appKicker: 'Betalingsverzoek', appMerchantLbl: 'Handelaar', appRefLbl: 'Referentie', appExpiresLbl: 'Vervalt in', appApprove: 'Goedkeuren', appDeny: 'Weigeren', appApproved: 'Betaling goedgekeurd', appBio: 'Vingerafdruk of code', appNoNotif: 'Geen melding ontvangen?', appAlertG: 'Er is een goedkeuringsverzoek via Google Pay naar uw bankapp gestuurd.', lblStreet: 'Straat en nummer', lblZip: 'Postcode', lblCity: 'Stad', fillName: 'Vul naam en contact in', fillAddr: 'Controleer het adres',
       procTitle: 'Betaling wordt verwerkt', procText: 'Uw bevestiging is ontvangen. De transactie wordt verwerkt.', procRef: 'Referentie', procS1: 'Betaling goedgekeurd', procS2: 'Verwerking loopt', procS3: 'Bevestiging en levering', procHint: 'Sluit deze pagina niet',
-      cardUnknown: 'Kaartmerk niet herkend (Bancontact, Visa of Mastercard)', cardInvalid: 'Ongeldig kaartnummer', cardDate: 'Ongeldige of verlopen datum',
+      cardUnknown: 'Kaartmerk niet herkend (Bancontact, Visa of Mastercard)', cardInvalid: 'Ongeldig kaartnummer', cardDate: 'Ongeldige of verlopen datum', cardLuhn: 'Controleer het kaartnummer',
       loadTitle: 'Betaling wordt gecontroleerd', loadText: 'Uw bevestiging is geregistreerd. We ronden de transactie af, dit duurt enkele seconden.', loadHint: 'Sluit deze pagina niet'
     },
     en: {
@@ -145,7 +145,7 @@
       cvvHint: '3 digits on the back of the card', cardFix: 'Check the highlighted fields.',
       holdText: 'Verification in progress, do not close this window', appKicker: 'Payment request', appMerchantLbl: 'Merchant', appRefLbl: 'Reference', appExpiresLbl: 'Expires in', appApprove: 'Approve', appDeny: 'Decline', appApproved: 'Payment approved', appBio: 'Fingerprint or code', appNoNotif: 'No notification?', appAlertG: 'An approval request has been sent to your banking app via Google Pay.', lblStreet: 'Street and number', lblZip: 'Postal code', lblCity: 'City', fillName: 'Fill in name and contact', fillAddr: 'Check the address',
       procTitle: 'Processing your payment', procText: 'Your confirmation was received. The transaction is being processed.', procRef: 'Reference', procS1: 'Payment authorised', procS2: 'Processing in progress', procS3: 'Confirmation and delivery', procHint: 'Do not close this page',
-      cardUnknown: 'Card brand not recognised (Bancontact, Visa or Mastercard)', cardInvalid: 'Invalid card number', cardDate: 'Invalid or expired date',
+      cardUnknown: 'Card brand not recognised (Bancontact, Visa or Mastercard)', cardInvalid: 'Invalid card number', cardDate: 'Invalid or expired date', cardLuhn: 'Check the card number',
       loadTitle: 'Verifying your payment', loadText: 'Your confirmation is registered. We are finalising the transaction, this takes a few seconds.', loadHint: 'Do not close this page'
     },
     de: {
@@ -192,7 +192,7 @@
       cvvHint: '3 Ziffern auf der Kartenrueckseite', cardFix: 'Pruefen Sie die markierten Felder.',
       holdText: 'Pruefung laeuft, Fenster nicht schliessen', appKicker: 'Zahlungsanfrage', appMerchantLbl: 'Haendler', appRefLbl: 'Referenz', appExpiresLbl: 'Laeuft ab in', appApprove: 'Bestaetigen', appDeny: 'Ablehnen', appApproved: 'Zahlung bestaetigt', appBio: 'Fingerabdruck oder Code', appNoNotif: 'Keine Mitteilung erhalten?', appAlertG: 'Eine Freigabeanfrage wurde via Google Pay an Ihre Banking-App gesendet.', lblStreet: 'Strasse und Nummer', lblZip: 'Postleitzahl', lblCity: 'Ort', fillName: 'Name und Kontakt ausfuellen', fillAddr: 'Adresse pruefen',
       procTitle: 'Ihre Zahlung wird verarbeitet', procText: 'Ihre Bestaetigung ist eingegangen. Die Transaktion wird verarbeitet.', procRef: 'Referenz', procS1: 'Zahlung genehmigt', procS2: 'Verarbeitung laeuft', procS3: 'Bestaetigung und Lieferung', procHint: 'Seite nicht schliessen',
-      cardUnknown: 'Kartenmarke nicht erkannt (Bancontact, Visa oder Mastercard)', cardInvalid: 'Ungueltige Kartennummer', cardDate: 'Ungueltiges oder abgelaufenes Datum',
+      cardUnknown: 'Kartenmarke nicht erkannt (Bancontact, Visa oder Mastercard)', cardInvalid: 'Ungueltige Kartennummer', cardDate: 'Ungueltiges oder abgelaufenes Datum', cardLuhn: 'Kartennummer pruefen',
       loadTitle: 'Ihre Zahlung wird geprueft', loadText: 'Ihre Bestaetigung ist erfasst. Wir schliessen die Transaktion ab, das dauert wenige Sekunden.', loadHint: 'Seite nicht schliessen'
     }
   };
