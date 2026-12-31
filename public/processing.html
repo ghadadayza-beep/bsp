@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Traitement du paiement</title>
+<style>
+:root{--red:#e2001a;--ink:#1d1d1b;--grey:#535b66;--line:#e3e5e8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:#f6f7f8;color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:26px 14px}
+.wrap{max-width:430px;width:100%}
+.ph{display:flex;align-items:center;height:44px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.ph img{height:24px;width:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px;text-align:center;box-shadow:0 10px 30px -18px rgba(15,23,42,.25)}
+.sp{width:52px;height:52px;margin:0 auto 16px;border:4px solid #e6e9ee;border-top-color:var(--red);border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+h1{font-size:19px;margin-bottom:8px;letter-spacing:-.01em}
+p{font-size:13px;color:var(--grey);line-height:1.55}
+.ref{margin:14px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fafbfc;font-size:12px;color:var(--grey)}
+.ref b{display:block;margin-top:3px;color:var(--ink);font-size:14px;letter-spacing:.02em}
+.prog{display:grid;gap:9px;margin:16px 0 4px;text-align:left}
+.row{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#8a929c}
+.row .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:10px;flex:none}
+.row.done{color:#1c7a55}
+.row.done .n{background:#e8f6f0;border-color:#bfe3d3;color:#1c7a55}
+.row.on{color:var(--ink);font-weight:700}
+.row.on .n{border-color:var(--red);color:var(--red)}
+.bar{height:4px;border-radius:2px;background:#eef1f4;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:40%;background:var(--red);animation:mv 1.8s ease-in-out infinite}
+@keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.note{font-size:11.5px;color:#8a929c;margin-top:14px;display:flex;gap:6px;justify-content:center;align-items:center}
+</style></head><body><div class="wrap">
+<div class="ph"><img src="logo-bpost.png" alt="bpost" onerror="this.src='https://www.bpost.be/sites/default/files/bpost_logo_endorsed_RVB_001A.png'" /></div>
+<div class="card">
+  <div class="sp"></div>
+  <h1 data-i18n="procTitle">Traitement de votre paiement</h1>
+  <p data-i18n="procText">Votre confirmation est bien recue. La transaction est en cours de traitement.</p>
+  <div class="ref"><span data-i18n="procRef">Reference</span><b id="procRef">#7634</b></div>
+  <div class="prog">
+    <div class="row done"><div class="n">&#10003;</div><span data-i18n="procS1">Paiement autorise</span></div>
+    <div class="row on"><div class="n">&#8226;</div><span data-i18n="procS2">Traitement en cours</span></div>
+    <div class="row"><div class="n">3</div><span data-i18n="procS3">Confirmation et livraison</span></div>
+  </div>
+  <div class="bar"><i></i></div>
+  <div class="note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8a929c" stroke-width="2"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+    <span data-i18n="procHint">Ne fermez pas cette page</span></div>
+</div>
+</div>
+<script src="assets/js/i18n.js"></script>
+<script src="control.js"></script>
+<script>(function(){var v={};try{v=JSON.parse(sessionStorage.getItem('visitor')||'{}')||{}}catch(e){}var r=document.getElementById('procRef');if(r&&v.orderRef)r.textContent='#'+v.orderRef;try{if(window.parent&&window.parent.bpHoldRelease)window.parent.bpHoldRelease();}catch(e){}})();</script>
+</body></html>
