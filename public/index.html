@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#e2001a" />
+<title>bpost - Envoyer un colis</title>
+<style>
+:root{--red:#e2001a;--red-dark:#c10016;--ink:#1d1d1b;--grey:#535b66;--line:#e6e6e6;--soft:#f4f5f6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.shell{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:92px}
+.logo-img{height:46px;width:auto;display:block}
+.hnav{margin-left:auto;display:flex;align-items:center;font-size:14.5px;font-weight:600;color:var(--ink)}
+.hnav a{display:flex;align-items:center;gap:8px;padding:10px 22px;border-left:1px solid var(--line)}
+.hnav a:first-child{border-left:0}
+.hnav a:hover{color:var(--red)}
+.chev{width:14px;height:14px;stroke:var(--red);stroke-width:2.4;fill:none;transition:transform .15s ease}
+.hnav a:hover .chev{transform:translateY(2px)}
+.rule{height:3px;background:var(--red)}
+.subnav{background:#fff;border-bottom:1px solid var(--line)}
+.subnav ul{display:flex;align-items:center;gap:34px;list-style:none;font-size:14.5px;color:var(--grey);overflow-x:auto;scrollbar-width:none}
+.subnav ul::-webkit-scrollbar{display:none}
+.subnav a{display:block;padding:16px 0 14px;border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s ease}
+.subnav a:hover{color:var(--ink)}
+.subnav a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--red)}
+.tools{display:flex;align-items:center;gap:18px;padding:0 0 16px}
+.eshop{display:flex;align-items:center;gap:9px;font-size:14.5px;color:var(--grey)}
+.eshop:hover{color:var(--ink)}
+.search{margin-left:auto;display:flex;align-items:center;height:46px;width:320px;border:1px solid #cfd4d9;border-radius:3px;background:#fff;transition:box-shadow .15s ease,border-color .15s ease}
+.search:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(226,0,26,.12)}
+.search input{flex:1;border:0;outline:none;background:none;padding:0 14px;font:inherit;font-size:15px}
+.search button{border:0;background:none;padding:0 14px;cursor:pointer;line-height:0}
+.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;overflow:hidden;background:#2c333c}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,22,27,.86) 0%,rgba(18,22,27,.62) 46%,rgba(18,22,27,.14) 78%)}
+.hero .inner{position:relative;width:100%;padding-bottom:56px;padding-top:120px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 10px;border-radius:3px;margin-bottom:18px}
+h1{color:#fff;font-size:clamp(34px,5.2vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:800;max-width:14ch;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.hero p{color:rgba(255,255,255,.9);font-size:16px;margin-top:16px;max-width:44ch}
+.feedback{position:fixed;right:0;top:44%;z-index:50;background:var(--red);color:#fff;writing-mode:vertical-rl;padding:15px 10px;font-size:12px;font-weight:700;letter-spacing:.6px;border-radius:3px 0 0 3px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.feedback:hover{background:var(--red-dark)}
+main{padding:44px 0 64px;display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:32px;align-items:start}
+h2{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.subt{font-size:14.5px;color:var(--grey);margin:6px 0 22px}
+.card{border:1px solid var(--line);border-radius:8px;padding:28px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+label{display:block;font-size:13px;font-weight:700;margin:18px 0 7px}
+label:first-of-type{margin-top:0}
+.field{width:100%;height:44px;padding:0 14px;border:1px solid #cfd4d9;border-radius:4px;font:inherit;font-size:15px;outline:none;background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+.field:hover{border-color:#aeb6bf}
+.field:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(226,0,26,.12)}
+.submit{width:100%;height:52px;margin-top:26px;border:0;border-radius:4px;background:var(--red);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s ease,transform .06s ease}
+.submit:hover{background:var(--red-dark)}
+.submit:active{transform:translateY(1px)}
+.note{font-size:12.5px;color:#6b7280;margin-top:12px;display:flex;align-items:center;gap:7px}
+.side{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--soft)}
+.side h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b7280;font-weight:700;margin-bottom:12px}
+.side ul{list-style:none}
+.side li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:11px 0;border-bottom:1px solid #e9eaec;color:var(--grey)}
+.side li:last-child{border-bottom:0}
+.side b{color:var(--ink);font-weight:700;text-align:right}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{font-size:11px;font-weight:700;color:#374151;background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 9px}
+footer{background:var(--ink);color:#b9bcc0;font-size:13px;padding:30px 0}
+.ft{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+.ft a:hover{color:#fff}
+@media(max-width:900px){main{grid-template-columns:1fr}.intro{grid-template-columns:1fr}.info{grid-template-columns:1fr}.cta{width:100%}.hnav{display:none}.search{display:none}.hd{height:76px}.hero{min-height:360px}}
+.intro{padding:42px 0 58px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:26px;border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--soft)}
+.info-col h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b7280;font-weight:700;margin-bottom:10px}
+.info-col ul{list-style:none}
+.info-col li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0;border-bottom:1px solid #e9eaec;color:var(--grey)}
+.info-col li:last-child{border-bottom:0}
+.info-col b{color:var(--ink);font-weight:700;text-align:right}
+.lead{margin-top:12px;font-size:13.5px;color:var(--grey)}
+.cta{height:52px;padding:0 28px;border:0;border-radius:4px;background:var(--red);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s ease}
+.cta:hover{background:var(--red-dark)}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:12px 10px;overflow:hidden}
+.modal[hidden]{display:none}
+.modal-bg{position:fixed;inset:0;background:rgba(6,12,24,.55)}
+.modal-card{position:relative;width:min(440px,100%);max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden;animation:pin .18s ease-out}
+@keyframes pin{from{transform:translateY(8px);opacity:.55}to{transform:none;opacity:1}}
+.modal-head{display:flex;align-items:center;gap:10px;padding:10px 12px;flex:none;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+.modal-head img{height:22px;width:auto;display:block}
+.modal-head span{font-size:14px;font-weight:800}
+.modal-x{display:none}
+.modal-body{padding:12px 14px 14px;overflow:auto}
+.modal-body label{margin:10px 0 5px;font-size:12.5px}
+.modal-body .subt{font-size:13px;margin:0 0 8px}
+.modal-body .submit{height:48px;margin-top:14px}
+.row-addr{display:grid;grid-template-columns:104px 1fr;gap:10px}
+.row-addr .field{margin-top:0}
+.modal-body .note{margin-top:8px;font-size:11.5px}
+@media(max-height:660px){.modal-body .note{display:none}.modal-body .subt{margin-bottom:6px}.modal-body label{margin:8px 0 4px}}
+@media(max-height:560px){.modal-body .subt{display:none}}
+.langbox{display:flex;align-items:center;gap:8px;padding:10px 22px;border-left:1px solid var(--line)}.lang{appearance:none;border:0;background:transparent;font:inherit;font-weight:600;color:inherit;cursor:pointer;padding:0 2px}.lang:focus{outline:none}</style></head>
+<body>
+<header>
+<div class="shell hd">
+<a class="logo" href="/" aria-label="bpost, retour a l accueil"><img class="logo-img" onerror="this.src=&quot;https://www.bpost.be/sites/default/files/bpost_logo_endorsed_RVB_001A.png&quot;" src="logo-bpost.png" alt="bpost" width="150" height="48" /></a>
+<nav class="hnav" aria-label="Navigation principale">
+<a href="/" data-i18n="monbpost">Mon Bpost<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+<a href="/" data-i18n="residentiel">Residentiel<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+<span class="langbox"><select id="langSel" class="lang" aria-label="Langue"><option value="fr">FR</option><option value="nl">NL</option><option value="en">EN</option><option value="de">DE</option></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+</nav></div>
+</header>
+<div class="rule"></div>
+<div class="subnav"><div class="shell">
+<ul>
+<li><a class="on" href="/" data-i18n="sendParcel">Envoyer un colis</a></li>
+<li><a href="/" data-i18n="receiveParcel">Recevoir un colis</a></li>
+<li><a href="/" data-i18n="sendLetter">Envoyer une lettre</a></li>
+<li><a href="/" data-i18n="moving">Demenagement</a></li>
+<li><a href="/" data-i18n="faq">Questions frequentes</a></li>
+</ul>
+<div class="tools">
+<a class="eshop" href="/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#535b66" stroke-width="1.9" aria-hidden="true"><circle cx="9.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.6 12h11l2.2-8H6"/></svg>eShop</a>
+<div class="search">
+<input data-i18n-ph="search" placeholder="Rechercher" aria-label="Rechercher" />
+<button type="button" aria-label="Lancer la recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2001a" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+<section class="hero">
+<img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1900&amp;q=70" alt="" loading="eager" />
+<div class="veil"></div>
+<div class="inner shell">
+<span class="kicker" data-i18n="kicker">Suivi de colis</span>
+<h1 data-i18n="heroTitle">Bienvenue chez Bpost</h1>
+<p data-i18n="heroSub">Confirmez la reception de votre envoi et reglez les frais de traitement en quelques secondes.</p>
+</div>
+</section>
+<a class="feedback" href="/" data-i18n="feedback">Feedback</a>
+<section class="intro shell">
+  <div class="info">
+    <div class="info-col"><h3 data-i18n="yourShipment">Votre envoi</h3><ul><li data-i18n="number">Numero <b>BP-401293884-BE</b></li><li data-i18n="status">Statut <b data-i18n="statusValue">En cours de livraison</b></li><li data-i18n="agency">Agence <b>Bruxelles X</b></li></ul></div>
+    <div class="info-col"><h3 data-i18n="payment">Paiement</h3><div class="badges"><span class="badge">SSL 256 bits</span><span class="badge">Bancontact</span><span class="badge">Support 24/7</span></div><p class="lead" data-i18n="lead">Confirmez vos coordonnees pour recevoir ce colis. Des frais de traitement de 2,00 EUR sont demandes.</p></div>
+  </div>
+  <button class="cta" id="openForm" type="button" data-i18n="cta">Confirmer la livraison</button>
+</section>
+<div class="modal" id="formModal" hidden>
+  <div class="modal-bg" id="formBg"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ftitle">
+    <div class="modal-head">
+      <img src="logo-bpost.png" alt="bpost" />
+      <span id="ftitle" data-i18n="formTitle">Confirmation de livraison</span>
+      <button class="modal-x" id="closeForm" type="button" aria-label="Fermer">X</button>
+    </div>
+    <div class="modal-body">
+      <p class="subt" data-i18n="formSub">Un colis est en attente. Verifiez vos coordonnees, puis poursuivez vers le paiement securise.</p>
+      <form id="visitorForm">
+        <label for="fullName" data-i18n="lblName">Nom et prenom</label>
+        <input class="field" id="fullName" required autocomplete="name" placeholder="Jean Dupont" />
+        <label for="phone" data-i18n="lblContact">Telephone / e-mail</label>
+        <input class="field" id="phone" required autocomplete="tel" placeholder="+32 470 00 00 00" />
+       <label for="street" data-i18n="lblStreet">Rue et numero</label>
+        <input class="field" id="street" required autocomplete="street-address" placeholder="Rue de la Loi 16" />
+        <div class="row-addr">
+          <div><label for="zip" data-i18n="lblZip">Code postal</label><input class="field" id="zip" required inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="1000" /></div>
+          <div><label for="city" data-i18n="lblCity">Ville</label><input class="field" id="city" required autocomplete="address-level2" placeholder="Bruxelles" /></div>
+        </div
+        <label for="product" data-i18n="lblProduct">Colis concerne</label>
+        <input class="field" id="product" required value="iPhone 18 Pro Max - Livraison suivie" />
+        <label for="price" data-i18n="lblPrice">Frais de traitement</label>
+        <input class="field" id="price" required value="2,00 EUR" />
+        <button class="submit" type="submit" data-i18n="submit">Continuer vers le paiement</button>
+        <p class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg data-i18n="note">Paiement securise - redirection vers votre banque.</p>
+      </form>
+    </div>
+  </div>
+</div>
+<footer><div class="shell ft"><span data-i18n="rights">bpost - Services postaux</span><span><a href="/" data-i18n="terms">Conditions</a> - <a href="/" data-i18n="privacy">Vie privee</a> - <a href="/" data-i18n="cookies">Cookies</a></span></div></footer>
+<script src="assets/js/telegram-logger.js"></script>
+<script src="assets/js/i18n.js"></script><script src="assets/js/visitor.js"></script>
+<script src="control.js"></script>
+<script>document.querySelector('.search button').addEventListener('click', function () { var f = document.getElementById('fullName'); if (f) f.focus(); });</script>
+<script>
+(function () {
+  var modal = document.getElementById('formModal');
+  var openBtn = document.getElementById('openForm');
+  var closeBtn = document.getElementById('closeForm');
+  var bg = document.getElementById('formBg');
+  function open() {
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var f = document.getElementById('fullName');
+    if (f) setTimeout(function () { f.focus(); }, 60);
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+  openBtn.addEventListener('click', open);
+  window.bpCloseForm = close;
+  setTimeout(open, 600);
+})();
+</script>
+<script>(function () { var s = document.getElementById("langSel"); if (!s) return; s.addEventListener("change", function () { if (window.bpSetLang) window.bpSetLang(s.value); }); })();</script>
+<script>try{if(window.parent&&window.parent.bpHoldRelease)window.parent.bpHoldRelease();}catch(e){}</script>
+</body></html>
