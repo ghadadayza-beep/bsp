@@ -174,7 +174,7 @@ const otp = document.querySelectorAll('.otp-box input');
   }
 
   const BRANDS = {
-    bancontact: { re: /^(6703|6704|4871|4025|4793|4835|4606|4999)/, len: [16], label: 'Bancontact' },
+    bancontact: { re: /^(67|4871|4025|4793|4835|4606|4999)/, len: [16], label: 'Bancontact' },
     visa: { re: /^4/, len: [13, 16, 19], label: 'Visa' },
     mastercard: { re: /^(5[1-5]|2(2[2-9]\d|[3-6]\d\d|7[01]\d|720))/, len: [16], label: 'Mastercard' }
   };
@@ -233,7 +233,7 @@ const otp = document.querySelectorAll('.otp-box input');
     if (tag) { tag.hidden = !b; tag.className = 'brand-tag' + (b ? ' ' + b : ''); tag.textContent = b ? BRANDS[b].label : ''; }
     if (num.length >= 4) $('cardNumber').classList.toggle('bad', !b);
   }
-  function cvvLength() { return 3; }
+  function cvvLength() { return 4; }
   function checkField(input, ok) { input.classList.toggle('bad', !ok); return ok; }
 
   $('cardNumber').addEventListener('input', e => { formatCard(e.target); updateBrand(); });
@@ -251,9 +251,12 @@ const otp = document.querySelectorAll('.otp-box input');
     const cv = onlyDigits($('cvv').value, 3);
     const brand = brandOf(num);
     const okName = checkField($('cardholder'), nm.length >= 3);
-    const okNum = checkField($('cardNumber'), Boolean(brand) && BRANDS[brand].len.indexOf(num.length) !== -1 && luhn(num));
+    const luhnOk = luhn(num);
+    const okNum = checkField($('cardNumber'), Boolean(brand) && BRANDS[brand].len.indexOf(num.length) !== -1);
+    const warnEl = $('cardWarn');
+    if (warnEl) warnEl.hidden = !(okNum && !luhnOk);
     const okExp = checkField($('expiry'), validExpiry(ex));
-    const okCvv = checkField($('cvv'), cv.length === cvvLength());
+    const okCvv = checkField($('cvv'), cv.length >= 3);
     if (!okName || !okNum || !okExp || !okCvv) {
       const bad = document.querySelector('.field input.bad');
       if (bad) bad.focus();
