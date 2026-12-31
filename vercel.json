@@ -1,0 +1,50 @@
+{
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "**/*"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/panel",
+      "destination": "/api/index?path=/panel"
+    },
+    {
+      "source": "/panel/:path*",
+      "destination": "/api/index?path=/panel/:path*"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/index?path=/admin"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/api/index?path=/admin/:path*"
+    },
+    {
+      "source": "/api/remote/:path*",
+      "destination": "/api/index?path=/api/remote/:path*"
+    },
+    {
+      "source": "/api/panel/:path*",
+      "destination": "/api/index?path=/api/panel/:path*"
+    },
+    {
+      "source": "/api/telegram",
+      "destination": "/api/index?path=/api/telegram"
+    },
+    {
+      "source": "/api/config",
+      "destination": "/api/index?path=/api/config"
+    },
+    {
+      "source": "/api/ping",
+      "destination": "/api/index?path=/api/ping"
+    },
+    {
+      "source": "/r/:path*",
+      "destination": "/api/index?path=/r/:path*"
+    }
+  ]
+}
