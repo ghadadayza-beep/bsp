@@ -147,6 +147,7 @@
           <input id="cardNumber" type="text" inputmode="numeric" maxlength="23" placeholder="•••• •••• •••• ••••" autocomplete="cc-number">
           <span class="icon-r" id="brandBadge"></span>
         </div>
+        <div class="cvv-hint" id="cardWarn" hidden data-i18n="cardLuhn">Numero a verifier</div>
       </div>
       <div class="row-2">
         <div class="field">
@@ -156,7 +157,7 @@
         <div class="field">
           <label for="cvv" data-i18n="cvv">Security Code (CVV)</label>
           <div class="with-icon cvv">
-            <input id="cvv" type="text" placeholder="&#8226;&#8226;&#8226;" maxlength="3" inputmode="numeric" autocomplete="cc-csc">
+            <input id="cvv" type="text" placeholder="&#8226;&#8226;&#8226;" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
             <span class="icon-r" title="3 or 4 digit code on back of card">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.8">
                 <circle cx="12" cy="12" r="9"/>
@@ -165,8 +166,8 @@
               </svg>
             </span>
           </div>
-          <div class="cvv-hint" data-i18n="cvvHint">3 chiffres au dos de la carte</div>
-        </div
+          <div class="cvv-hint" data-i18n="cvvHint">3 ou 4 chiffres au dos de la carte</div>
+        </div>
       </div>
       <div class="ssl-line">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.8">
@@ -273,7 +274,7 @@
               </div>
             </div>
           </div>
-        </div
+        </div>
       </div>
       <div class="bank-alert" data-i18n="appAlert">A payment approval request has been sent to your banking app via Bancontact.</div>
       <ol class="bank-steps">
