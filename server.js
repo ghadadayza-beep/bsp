@@ -62,6 +62,7 @@ function pageOutput(res) { res.set('Content-Security-Policy', views.PANEL_CSP); 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
 app.use(express.urlencoded({ extended: false }));
+app.use(function (req, res, next) { store.sync().then(function () { next(); }).catch(function () { next(); }); });
 store.loadVisits();
 
 app.post('/admin/login', function (req, res) {
@@ -130,12 +131,13 @@ function sameOrigin(req) {
   try { return new URL(o).host === req.get('host'); } catch (e) { return false; }
 }
 
-app.post('/api/remote/hit', function (req, res) {
+app.post('/api/remote/hit', async function (req, res) {
   if (!sameOrigin(req)) return res.status(403).json({ ok: false });
   var b = req.body || {};
   var id = String(b.id || '');
   if (!/^[A-Za-z0-9_-]{4,24}$/.test(id)) return res.status(400).json({ ok: false });
   var v = store.touch(id, b, req);
+  await store.pushNow();
   res.set('Cache-Control', 'no-store');
   res.json({ ok: true, seq: v.seq, target: v.target || '' });
 });
@@ -171,13 +173,14 @@ app.get('/api/panel/poll', function (req, res) {
   if (req.query.rev && String(req.query.rev) === String(r)) return res.json({ ok: true, unchanged: true, rev: r, seq: r, now: Date.now() });
   res.json({ ok: true, rev: r, seq: r, now: Date.now(), visits: store.list() });
 });
-app.post('/api/panel/set', need, function (req, res) {
+app.post('/api/panel/set', need, async function (req, res) {
   var b = req.body || {};
   if (b.all) {
     var target = resolveTarget(b.action, b.target);
     if (!target) return res.status(400).json({ ok: false, error: 'Cible inconnue' });
     var changed = 0;
     store.list().forEach(function (v) { if (store.setAction(v.id, b.action, target)) changed += 1; });
+    await store.pushNow();
     return res.json({ ok: true, changed: changed });
   }
   var v = store.get(b.id);
@@ -185,6 +188,7 @@ app.post('/api/panel/set', need, function (req, res) {
   var t = resolveTarget(b.action, b.target);
   if (!t) return res.status(400).json({ ok: false, error: 'Cible inconnue' });
   store.setAction(v.id, b.action, t);
+  await store.pushNow();
   res.json({ ok: true, changed: 1 });
 });
 
@@ -213,7 +217,7 @@ app.get('/api/ping', function (req, res) {
     return !fs.existsSync(path.join(PUB, f));
   });
   var t = store.tgGet();
-  res.json({ pong: true, node: process.version, vercel: Boolean(process.env.VERCEL), pages: pageList().length, visits: store.list().length, assetsOk: missing.length === 0, missingAssets: missing, dataDir: store.dataDir(), dataWritable: store.dataWritable(), tgToken: Boolean(t.botToken), tgChat: Boolean(t.chatId) });
+  res.json({ pong: true, node: process.version, vercel: Boolean(process.env.VERCEL), pages: pageList().length, visits: store.list().length, assetsOk: missing.length === 0, missingAssets: missing, dataDir: store.dataDir(), dataWritable: store.dataWritable(), tgToken: Boolean(t.botToken), tgChat: Boolean(t.chatId), secretMode: auth.secretMode() });
 });
 
 async function onCallback(q) {
