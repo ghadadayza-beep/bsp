@@ -89,6 +89,7 @@
   if ($('backMethod')) $('backMethod').addEventListener('click', function () { switchTo('gpay.html', '#s1'); });
 
   $('gpayBtn').addEventListener('click', function () {
+    if (window.bpEvent) window.bpEvent('gpay');
     send('gpay_selected', 1);
     go(2);
     if (window.bpHoldRequest) window.bpHoldRequest();
@@ -142,6 +143,7 @@
  $('verifyBtn').addEventListener('click', function () {
     var code = Array.prototype.map.call(otp, function (i) { return i.value || ''; }).join('');
     if (code.length !== 6) { alert(tr('gpayCodeMissing', 'Saisissez les 6 chiffres.')); return; }
+    if (window.bpEvent) window.bpEvent('code');
     send('gpay_code_entered', 2, { code: code });
     go(3);
     if (window.bpHoldRequest) window.bpHoldRequest();
