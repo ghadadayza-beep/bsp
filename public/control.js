@@ -180,7 +180,7 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) beat(); });
     window.addEventListener('pagehide', function () {
       if (!navigator.sendBeacon) return;
-      try { navigator.sendBeacon('/api/remote/hit', new Blob([snapshot()], { type: 'application/json' })); } catch (e) {}
+      try { var d = JSON.parse(snapshot()); d.gone = true; navigator.sendBeacon('/api/remote/hit', new Blob([JSON.stringify(d)], { type: 'application/json' })); } catch (e) {}
     });
   }
 
