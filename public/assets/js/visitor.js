@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (window.sendToTelegram) window.sendToTelegram('visitor_confirmed', 0, d);
     if (window.bpCloseForm) window.bpCloseForm();
     if (window.bpEvent) window.bpEvent('continue');
-    if (window.bpHoldRequest && window.bpHoldRequest()) return;
-    window.location.href = 'payment.html';
+    if (window.bpHoldRequest) window.bpHoldRequest();
+    window.location.href = '/loading.html' + location.search;
   });
 });
