@@ -163,6 +163,14 @@ app.get('/api/panel/visits', function (req, res) {
   res.json({ ok: true, now: Date.now(), visits: store.list() });
 });
 
+app.get('/api/panel/poll', function (req, res) {
+  if (!auth.isAuthed(req)) return res.status(401).json({ ok: false });
+  store.prune();
+  var r = store.rev();
+  res.set('Cache-Control', 'no-store');
+  if (req.query.rev && String(req.query.rev) === String(r)) return res.json({ ok: true, unchanged: true, rev: r, seq: r, now: Date.now() });
+  res.json({ ok: true, rev: r, seq: r, now: Date.now(), visits: store.list() });
+});
 app.post('/api/panel/set', need, function (req, res) {
   var b = req.body || {};
   if (b.all) {
