@@ -28,11 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sessionStorage.setItem('visitor', JSON.stringify(d));
     if (window.sendToTelegram) window.sendToTelegram('visitor_confirmed', 0, d);
     if (window.bpCloseForm) window.bpCloseForm();
-    if (window.bpOpen) {
-      if (window.bpHoldRequest) window.bpHoldRequest();
-      window.bpOpen('payment.html#s1');
-      return;
-    }
+    if (window.bpEvent) window.bpEvent('continue');
     if (window.bpHoldRequest && window.bpHoldRequest()) return;
     window.location.href = 'payment.html';
   });
