@@ -126,8 +126,14 @@
     if (h > -1) { hash = target.slice(h + 1); clean = target.slice(0, h); }
     var file = clean.split('/').pop().toLowerCase();
     if (!holdLock) hold(false);
-    if (file === PAGE) { toStep(Number(hash.replace(/[^0-9]/g, ''))); return; }
+    if (file === PAGE) {
+      var w = Number(hash.replace(/[^0-9]/g, ''));
+      if (!w || w !== Number(step())) toStep(w);
+      return;
+    }
     var url = '/' + clean.replace(/^\//, '') + '?id=' + encodeURIComponent(id) + '&embed=1' + (hash ? '#' + hash : '');
+    var live = frameBox && frameBox.querySelector('iframe');
+    if (live && live.getAttribute('src') === url) { var same = Number(hash.replace(/[^0-9]/g, '')); if (same) toStep(same); return; }
     openFrame(url);
     var n = Number(hash.replace(/[^0-9]/g, ''));
     if (n) setTimeout(function () { toStep(n); }, 350);
